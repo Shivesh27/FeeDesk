@@ -1,7 +1,7 @@
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
 
-export default function NavBar({screen="dashboard", setScreen=() => {}}) {
+export default function NavBar({screen, setScreen}:any) {
     const router = useRouter();
     return (
         <aside className="sidebar">
