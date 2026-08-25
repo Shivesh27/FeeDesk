@@ -29,6 +29,7 @@ export default function FeeDesk() {
   const [search, setSearch] = useState("");
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [planOpen, setPlanOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   async function load() {
     if (!supabase) {
       setError(
@@ -146,6 +147,16 @@ export default function FeeDesk() {
   const totalDue = students.reduce((s, x) => s + x.due, 0),
     totalPaid = students.reduce((s, x) => s + x.paid, 0),
     total = students.reduce((s, x) => s + x.total, 0);
+  
+  const handleCreateNew = () => {
+  setSelectedPlan(null);
+  setPlanOpen(true);
+};
+
+  const handleEditPlan = (plan: Plan) => {
+  setSelectedPlan(plan);
+  setPlanOpen(true);
+};
   if (loading)
     return (
       <div className="loading-screen">
@@ -295,7 +306,7 @@ export default function FeeDesk() {
                 <h1>Fee plans</h1>
                 <p>One clear plan for each year and student group.</p>
               </div>
-              <button className="primary" onClick={() => setPlanOpen(true)}>
+              <button className="primary" onClick={() => handleCreateNew()}>
                 ＋ Create fee plan
               </button>
             </div>
@@ -314,7 +325,7 @@ export default function FeeDesk() {
                 <button
                   className="plan-card"
                   key={p.id}
-                  onClick={() => setPlanOpen(true)}
+                  onClick={() => handleEditPlan(p)}
                 >
                   <div className="plan-card-head">
                     <div>
@@ -422,6 +433,7 @@ export default function FeeDesk() {
       )}
       {planOpen && (
         <PlanDialog
+          initialData={selectedPlan}
           close={() => setPlanOpen(false)}
           done={() => {
             setPlanOpen(false);
